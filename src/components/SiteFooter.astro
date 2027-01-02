@@ -4,8 +4,9 @@ import { localize, toLang } from '../i18n/helpers';
 
 const lang = toLang(Astro.currentLocale);
 const links = (await getCollection('cv'))
-  .filter(({ data }) => data.section === 'links')
-  .map(({ data }) => ({ href: data.url, label: localize(data.title, lang) }))
+  .map(({ data }) => data)
+  .filter((entry) => entry.section === 'links')
+  .map(({ url, title }) => ({ href: url, label: localize(title, lang) }))
   .sort((a, b) => a.label.localeCompare(b.label, lang));
 ---
 

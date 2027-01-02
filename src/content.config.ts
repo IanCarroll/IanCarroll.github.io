@@ -11,14 +11,18 @@ const date = z.string({ error: 'Put dates in quotes, such as "2024" or "2024-05"
 const common = {
   id: z.string(),
   title: text,
+  /** Puts an entry first in its section, or sets the order where there are no dates. */
+  order: z.number().optional(),
   url: z.url().optional(),
   summary: text.optional(),
 };
 
-const details = z.array(text).optional();
-
-/** Language code of a title, such as "ga", when it is not in English. */
+/** Language code, such as "ga", for text that is not in English. */
 const language = z.string().optional();
+
+/** A point is text alone, or text with its language or a list of smaller points. */
+const point = z.union([text, z.strictObject({ text, language })]);
+const details = z.array(z.union([point, z.strictObject({ text, language, items: z.array(point) })])).optional();
 
 const cv = defineCollection({
   loader: file('src/data/cv.yaml'),
@@ -29,12 +33,13 @@ const cv = defineCollection({
       institution: text,
       location: text.optional(),
       start: date.optional(),
-      end: date,
+      /** Leave out for a degree in progress. */
+      end: date.optional(),
       details,
     }),
     z.strictObject({
       ...common,
-      section: z.literal('experience'),
+      section: z.enum(['teaching', 'research', 'technology', 'service']),
       organization: text,
       location: text.optional(),
       start: date,
@@ -59,12 +64,16 @@ const cv = defineCollection({
       ...common,
       section: z.literal('talks'),
       event: text,
-      date,
+      /** One date, or a start and end for a series. */
+      date: date.optional(),
+      start: date.optional(),
+      end: date.optional(),
       location: text.optional(),
       type: z.enum(['keynote', 'invited', 'paper', 'poster', 'panel', 'workshop']).optional(),
+      status: z.enum(['accepted']).optional(),
       authors: z.string().optional(),
       language,
-    }),
+    }).refine(({ date, start }) => Boolean(date) !== Boolean(start), 'Give a talk either "date" or "start".'),
     z.strictObject({
       ...common,
       section: z.literal('projects'),
@@ -76,8 +85,23 @@ const cv = defineCollection({
     }),
     z.strictObject({
       ...common,
+      section: z.enum(['volunteering', 'skills', 'certifications', 'associations']),
+    }),
+    z.strictObject({
+      ...common,
       section: z.literal('links'),
       url: z.url(),
+    }),
+    /** Names the empty sections to show as in progress. */
+    z.strictObject({
+      id: z.string(),
+      section: z.literal('in-progress'),
+      sections: z.array(
+        z.enum([
+          'education', 'teaching', 'research', 'publications', 'technology', 'projects',
+          'volunteering', 'skills', 'certifications', 'talks', 'service', 'associations',
+        ]),
+      ),
     }),
   ]),
 });

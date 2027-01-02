@@ -1,0 +1,24 @@
+---
+import { langAttribute, localize, toLang, type Text } from '../i18n/helpers';
+
+interface Point {
+  text: Text;
+  language?: string;
+  items?: (Text | Point)[];
+}
+
+interface Props {
+  details: (Text | Point)[];
+}
+
+const lang = toLang(Astro.currentLocale);
+const points = Astro.props.details.map((detail): Point =>
+  typeof detail === 'object' && 'text' in detail ? detail : { text: detail },
+);
+---
+
+<ul>
+  {points.map(({ text, language, items }) => (
+    <li lang={language ?? langAttribute(text, lang)}>{localize(text, lang)}{items && <Astro.self details={items} />}</li>
+  ))}
+</ul>

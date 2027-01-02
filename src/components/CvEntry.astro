@@ -2,46 +2,59 @@
 import type { CollectionEntry } from 'astro:content';
 import { formatDate, langAttribute, localize, toLang, type Text } from '../i18n/helpers';
 import { ui } from '../i18n/ui';
+import CvDetails from './CvDetails.astro';
 
 interface Props {
-  entry: Exclude<CollectionEntry<'cv'>['data'], { section: 'publications' | 'links' }>;
+  entry: Exclude<CollectionEntry<'cv'>['data'], { section: 'publications' | 'links' | 'in-progress' }>;
 }
 
 const { entry } = Astro.props;
 const lang = toLang(Astro.currentLocale);
 const t = ui[lang];
 
-let start: string | undefined;
-let end: string | undefined;
-let context: (Text | undefined)[];
-let details: Text[] = [];
-let language: string | undefined;
-
-if (entry.section === 'talks') {
-  end = entry.date;
-  context = [entry.type && t.talkTypes[entry.type], entry.event, entry.location];
-  language = entry.language;
-} else {
-  ({ start, end, details = [] } = entry);
-  context =
-    entry.section === 'education' ? [entry.institution, entry.location]
-    : entry.section === 'experience' ? [entry.organization, entry.location]
-    : [entry.role, entry.organization];
+/** The line under the title. */
+let context: (Text | undefined)[] = [];
+switch (entry.section) {
+  case 'education':
+    context = [entry.institution, entry.location];
+    break;
+  case 'teaching':
+  case 'research':
+  case 'technology':
+  case 'service':
+    context = [entry.organization, entry.location];
+    break;
+  case 'talks':
+    context = [entry.type && t.talkTypes[entry.type], entry.event, entry.location];
+    break;
+  case 'projects':
+    context = [entry.role, entry.organization];
+    break;
 }
+const contextLine = context.filter((part) => part !== undefined).map((part) => localize(part, lang)).join(', ');
 
 const title = localize(entry.title, lang);
-const contextLine = context.filter((part) => part !== undefined).map((part) => localize(part, lang)).join(', ');
+const titleLang = langAttribute(entry.title, lang, 'language' in entry ? entry.language : undefined);
+const details = 'details' in entry ? entry.details : undefined;
+const talk = entry.section === 'talks' ? entry : undefined;
+
+// A title with nothing under it is a list item, not a heading.
+const Title = contextLine || entry.summary || details ? 'h3' : 'p';
+
+const start = 'start' in entry ? entry.start : undefined;
+const end = 'end' in entry ? entry.end : undefined;
+/** One date, for a talk, a single year, or a degree listed by its end date. */
+const single = talk?.date ?? (start === end || !start ? end : undefined);
+const inProgress = entry.section === 'education' && !end;
 ---
 
 <li>
-  <h3 lang={langAttribute(entry.title, lang, language)}>{entry.url ? <a href={entry.url}>{title}</a> : title}</h3>
-  <p class="entry-label">{start && <Fragment><time datetime={start}>{formatDate(start, lang)}</time> – </Fragment>}{end ? <time datetime={end}>{formatDate(end, lang)}</time> : t.present}</p>
-  {entry.section === 'talks' && entry.authors && <p>{entry.authors}</p>}
+  <Title lang={titleLang}>{entry.url ? <a href={entry.url}>{title}</a> : title}</Title>
+  {(single || start || inProgress) && (
+    <p class="entry-label">{single ? <time datetime={single}>{formatDate(single, lang)}</time> : inProgress ? t.inProgress : start && <Fragment><time datetime={start}>{formatDate(start, lang)}</time> – {end ? <time datetime={end}>{formatDate(end, lang)}</time> : t.present}</Fragment>}{talk?.status && ` (${t.status[talk.status]})`}</p>
+  )}
+  {talk?.authors && <p>{talk.authors}</p>}
   {contextLine && <p>{contextLine}</p>}
   {entry.summary && <p lang={langAttribute(entry.summary, lang)}>{localize(entry.summary, lang)}</p>}
-  {details.length > 0 && (
-    <ul>
-      {details.map((detail) => <li lang={langAttribute(detail, lang)}>{localize(detail, lang)}</li>)}
-    </ul>
-  )}
+  {details && <CvDetails details={details} />}
 </li>

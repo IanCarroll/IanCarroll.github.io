@@ -5,7 +5,8 @@ main > section {
   margin-block-start: var(--space-m);
 
   @media (width >= 48rem) {
-    > h2 {
+    > h2,
+    > p {
       margin-inline-start: calc(var(--margin-column) + var(--space-l));
     }
   }

@@ -7,15 +7,21 @@ import { ui } from '../i18n/ui';
 import Base from './Base.astro';
 
 const t = ui[toLang(Astro.currentLocale)];
-const entries = (await getCollection('cv')).map(({ data }) => data);
+const data = (await getCollection('cv')).map(({ data }) => data);
+const entries = data.filter((entry) => entry.section !== 'in-progress');
+const inProgress = data.flatMap((entry) => (entry.section === 'in-progress' ? entry.sections : []));
 
-/** The latest date in an entry, then its start. Ongoing entries come first. */
+/** An entry's latest date, then its start. Ongoing entries come before finished ones. */
 const sortKey = (entry: (typeof entries)[number]) => {
   switch (entry.section) {
     case 'publications':
       return entry.year;
     case 'talks':
-      return entry.date;
+      return entry.date ?? `${entry.end ?? 'present'} ${entry.start}`;
+    case 'volunteering':
+    case 'skills':
+    case 'certifications':
+    case 'associations':
     case 'links':
       return '';
     default:
@@ -23,14 +29,33 @@ const sortKey = (entry: (typeof entries)[number]) => {
   }
 };
 
-const sections = (['education', 'experience', 'publications', 'talks', 'projects'] as const)
+const order = (entry: (typeof entries)[number]) => entry.order ?? 1000;
+
+// The sections, in the order they appear. Empty ones are left out, unless they are in progress.
+const sections = (
+  [
+    'education',
+    'teaching',
+    'research',
+    'publications',
+    'technology',
+    'projects',
+    'volunteering',
+    'skills',
+    'certifications',
+    'talks',
+    'service',
+    'associations',
+  ] as const
+)
   .map((name) => ({
+    name,
     heading: t.sections[name],
     entries: entries
       .filter(({ section }) => section === name)
-      .sort((a, b) => sortKey(b).localeCompare(sortKey(a), 'en') || a.id.localeCompare(b.id, 'en')),
+      .sort((a, b) => order(a) - order(b) || sortKey(b).localeCompare(sortKey(a), 'en') || a.id.localeCompare(b.id, 'en')),
   }))
-  .filter(({ entries }) => entries.length > 0);
+  .filter(({ name, entries }) => entries.length > 0 || inProgress.includes(name));
 ---
 
 <Base title={t.cv} description={t.cvDescription} path="cv">
@@ -38,12 +63,16 @@ const sections = (['education', 'experience', 'publications', 'talks', 'projects
   {sections.map(({ heading, entries }) => (
     <section>
       <h2>{heading}</h2>
-      <ul class="entries">
-        {entries.map((entry) => {
-          if (entry.section === 'links') return;
-          return entry.section === 'publications' ? <CvPublication entry={entry} /> : <CvEntry entry={entry} />;
-        })}
-      </ul>
+      {entries.length === 0 ? (
+        <p>{t.inProgress}</p>
+      ) : (
+        <ul class="entries">
+          {entries.map((entry) => {
+            if (entry.section === 'links') return;
+            return entry.section === 'publications' ? <CvPublication entry={entry} /> : <CvEntry entry={entry} />;
+          })}
+        </ul>
+      )}
     </section>
   ))}
 </Base>

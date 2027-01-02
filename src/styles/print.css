@@ -56,6 +56,9 @@
 
   main > section > h2 {
     margin-block: var(--space-l) var(--space-s);
+  }
+
+  main > section > :is(h2, p) {
     margin-inline-start: calc(var(--margin-column) + var(--space-l));
   }
 

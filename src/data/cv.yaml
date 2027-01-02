@@ -1,11 +1,14 @@
-# All CV entries, in any order. Every entry needs a unique id and a section.
+# All CV entries. Every entry needs a unique id and a section.
 #
 # - Text is one string for both languages, or { en: "...", ga: "..." }.
 # - Dates go in quotes: "2024", "2024-05", or "2024-05-17".
-# - Leave out "end" for something ongoing.
+# - Leave out "end" for something ongoing. For one year only, make start and end the same.
+# - Entries sort newest first. "order" puts an entry ahead of that, lowest number first,
+#   and sets the order in sections without dates.
+# - Mark text that is not in English with its language, such as language: ga.
 # - The fields for each section are listed in src/content.config.ts.
-#
-# Everything below is a placeholder.
+
+# Contact links. These are still placeholders.
 
 - id: link-email
   section: links
@@ -22,57 +25,51 @@
   title: "ORCID (TODO)"
   url: "https://example.com/orcid"
 
-- id: education-placeholder
+# Education
+
+- id: edd
   section: education
-  title: "TODO: Degree"
-  institution: "TODO: Institution"
-  location: "TODO: Place"
-  start: "2001"
-  end: "2002"
-
-- id: experience-placeholder
-  section: experience
-  title: "TODO: Job title"
-  organization: "TODO: Organization"
-  location: "TODO: Place"
-  start: "2001"
+  title: "Doctor of Education"
+  order: 1
+  institution: "University of California, Los Angeles"
+  end: "2026"
   details:
-    - "TODO: Responsibility or achievement"
+    - "Dissertation topic “How Artificial Intelligence is Affecting the Teaching of Teaching: Examining the Changing Practices of Teacher Education Program Faculty”"
 
-- id: publication-placeholder
-  section: publications
-  title: "TODO: Publication title"
-  authors: "TODO: Authors"
-  year: "2002"
-  type: article
-  venue: "TODO: Journal"
-  volume: "1"
-  issue: "2"
-  pages: "3–4"
-  doi: "10.0000/todo"
+- id: ms-computer-science
+  section: education
+  title: "Master of Science, Computer Science"
+  institution: "California State University Northridge"
 
-- id: publication-irish-placeholder
-  section: publications
-  title: "TODO: Teideal leabhair i nGaeilge" # GA-REVIEW
-  authors: "TODO: Authors"
-  year: "2001"
-  type: book
-  venue: "TODO: Publisher"
-  language: ga
-  url: "https://example.com/publication"
+- id: ms-physics
+  section: education
+  title: "Master of Science in Physics"
+  institution: "California State University Northridge"
+  end: "2016"
+  details:
+    - "Master’s thesis, “Low-Temperature Gold-Catalyzed Graphite Etching”, subsequently published in Surface Science"
 
-- id: talk-placeholder
-  section: talks
-  title: "TODO: Talk title"
-  event: "TODO: Event"
-  type: invited
-  location: "TODO: Place"
-  date: "2001-01"
+- id: bs-physics
+  section: education
+  title: "Bachelor of Science in Physics"
+  institution: "California State University Northridge"
+  end: "2011"
+  details:
+    - "President of Society of Physics Students local chapter"
+    - "Recipient of the Department of Physics Undergraduate Research Award"
 
-- id: project-placeholder
-  section: projects
-  title: "TODO: Project name"
-  role: "TODO: Role"
-  start: "2001"
-  end: "2002"
-  summary: "TODO: One-sentence summary"
+# Sections that say "In progress" on the page. Once a section has entries, they appear instead.
+
+- id: in-progress
+  section: in-progress
+  sections:
+    - teaching
+    - research
+    - publications
+    - technology
+    - volunteering
+    - skills
+    - certifications
+    - talks
+    - service
+    - associations

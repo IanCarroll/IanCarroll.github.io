@@ -28,6 +28,6 @@ const href = doi ? `https://doi.org/${doi}` : entry.url;
   <p lang={langAttribute(entry.title, lang, entry.language)}>
     {authors} ({year}). {standsAlone ? <cite>{title}</cite> : title}{stop(title)} {standsAlone ? venue : <cite>{venue}{volume && `, ${volume}`}</cite>}{volume && issuePart}{numbers && `, ${numbers}`}{stop(numbers || venue)} {href && <a href={href}>{href}</a>}
   </p>
-  <p class="entry-label">{t.publicationTypes[type]}{status && `, ${t.publicationStatus[status]}`}</p>
+  <p class="entry-label">{t.publicationTypes[type]}{status && `, ${t.status[status]}`}</p>
   {entry.summary && <p lang={langAttribute(entry.summary, lang)}>{localize(entry.summary, lang)}</p>}
 </li>
