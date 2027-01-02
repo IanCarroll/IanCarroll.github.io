@@ -1,0 +1,26 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { toLang } from '../i18n/helpers';
+import { ui } from '../i18n/ui';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  path: string;
+}
+
+const { path } = Astro.props;
+const lang = toLang(Astro.currentLocale);
+const t = ui[lang];
+const current = (page: string) => (path === page ? 'page' : undefined);
+---
+
+<header>
+  <a href={getRelativeLocaleUrl(lang)} aria-current={current('')}>{t.siteName}</a>
+  <nav>
+    <ul>
+      <li><a href={getRelativeLocaleUrl(lang, 'cv')} aria-current={current('cv')}>{t.cv}</a></li>
+      <li><a href={getRelativeLocaleUrl(lang, 'blog')} aria-current={current('blog')}>{t.blog}</a></li>
+    </ul>
+  </nav>
+  <LanguageSwitcher path={path} />
+</header>

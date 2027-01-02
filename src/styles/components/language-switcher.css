@@ -1,0 +1,12 @@
+header > a[hreflang] {
+  margin-inline-start: auto;
+  padding: var(--space-xs) var(--space-s);
+  border: var(--border);
+  border-radius: var(--radius);
+  color: var(--color-accent);
+  font-size: var(--size-small);
+
+  &:hover {
+    border-color: currentcolor;
+  }
+}

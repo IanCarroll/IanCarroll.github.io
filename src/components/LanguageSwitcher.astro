@@ -1,0 +1,13 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { otherLang, toLang } from '../i18n/helpers';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  path: string;
+}
+
+const other = otherLang(toLang(Astro.currentLocale));
+---
+
+<a href={getRelativeLocaleUrl(other, Astro.props.path)} lang={other} hreflang={other}>{ui[other].languageName}</a>

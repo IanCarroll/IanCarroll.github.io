@@ -1,0 +1,33 @@
+import { defineConfig, fontProviders } from 'astro/config';
+
+export default defineConfig({
+  site: 'https://www.ianmichaelcarroll.com',
+  trailingSlash: 'always',
+  build: { inlineStylesheets: 'never' },
+  // Duplicate page addresses or CV entry ids stop the build.
+  prerenderConflictBehavior: 'error',
+  i18n: {
+    locales: ['en', 'ga'],
+    defaultLocale: 'en',
+  },
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Literata',
+      cssVariable: '--font-literata',
+      weights: ['400 700'],
+      styles: ['normal', 'italic'],
+      subsets: ['latin', 'latin-ext'],
+      fallbacks: ['Georgia', 'serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Schibsted Grotesk',
+      cssVariable: '--font-schibsted-grotesk',
+      weights: ['400 700'],
+      styles: ['normal'],
+      subsets: ['latin', 'latin-ext'],
+      fallbacks: ['Arial', 'sans-serif'],
+    },
+  ],
+});

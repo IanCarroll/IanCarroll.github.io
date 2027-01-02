@@ -1,0 +1,7 @@
+.cv-link {
+  margin-block-start: var(--space-s);
+  font-family: var(--font-label);
+  font-size: var(--size-large);
+  font-weight: var(--weight-strong);
+  text-decoration-thickness: var(--underline-strong);
+}

@@ -1,0 +1,45 @@
+---
+import { Font } from 'astro:assets';
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { toLang } from '../i18n/helpers';
+import { ui } from '../i18n/ui';
+import '../styles/index.css';
+
+interface Props {
+  /** Leave out on the home page, where the title is the site name. */
+  title?: string;
+  description: string;
+  /** The address after the language prefix, such as "cv". Empty for the home page. */
+  path: string;
+}
+
+const { title, description, path } = Astro.props;
+const lang = toLang(Astro.currentLocale);
+const t = ui[lang];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title ? `${title} | ${t.siteName}` : t.siteName}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={getAbsoluteLocaleUrl(lang, path)} />
+    <link rel="alternate" hreflang="en" href={getAbsoluteLocaleUrl('en', path)} />
+    <link rel="alternate" hreflang="ga" href={getAbsoluteLocaleUrl('ga', path)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Font cssVariable="--font-literata" />
+    <Font cssVariable="--font-schibsted-grotesk" />
+  </head>
+  <body>
+    <a href="#main">{t.skipToContent}</a>
+    <SiteHeader path={path} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

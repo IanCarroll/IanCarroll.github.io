@@ -1,0 +1,22 @@
+{
+  "name": "ianmichaelcarroll.com",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "ga-review": "git grep -n --untracked GA-REVIEW -- src || exit 0"
+  },
+  "dependencies": {
+    "astro": "^7.5.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

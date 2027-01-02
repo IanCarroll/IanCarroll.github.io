@@ -1,0 +1,18 @@
+body > footer {
+  padding-block: var(--space-m);
+  border-block-start: var(--border);
+  font-family: var(--font-label);
+  font-size: var(--size-small);
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-m);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (width >= 48rem) {
+    padding-inline-start: calc(var(--margin-column) + var(--space-l));
+  }
+}

@@ -1,0 +1,43 @@
+body > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s) var(--space-m);
+  padding-block: var(--space-m);
+  font-family: var(--font-label);
+
+  /* The name sits in the margin column, level with the text below it. */
+  @media (width >= 48rem) {
+    display: grid;
+    grid-template-columns: var(--margin-column) 1fr auto;
+    column-gap: var(--space-l);
+  }
+
+  a {
+    color: inherit;
+    text-decoration-line: none;
+
+    &:hover {
+      text-decoration-line: underline;
+    }
+  }
+
+  > a:first-child {
+    font-family: var(--font-text);
+    font-size: var(--size-large);
+    font-weight: var(--weight-strong);
+  }
+
+  ul {
+    display: flex;
+    gap: var(--space-m);
+    padding: 0;
+    list-style: none;
+  }
+
+  li a[aria-current] {
+    color: var(--color-accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--underline-strong);
+  }
+}

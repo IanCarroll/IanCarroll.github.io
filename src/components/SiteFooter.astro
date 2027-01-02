@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import { localize, toLang } from '../i18n/helpers';
+
+const lang = toLang(Astro.currentLocale);
+const links = (await getCollection('cv'))
+  .filter(({ data }) => data.section === 'links')
+  .map(({ data }) => ({ href: data.url, label: localize(data.title, lang) }))
+  .sort((a, b) => a.label.localeCompare(b.label, lang));
+---
+
+<footer>
+  <ul>
+    {links.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+  </ul>
+</footer>

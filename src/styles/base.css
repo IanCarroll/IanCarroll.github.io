@@ -1,0 +1,78 @@
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-text);
+  line-height: var(--leading-body);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  inline-size: min(100% - 2 * var(--space-m), var(--page-width));
+  margin: 0 auto;
+  font-size: var(--size-body);
+  overflow-wrap: break-word;
+}
+
+main {
+  display: grid;
+  gap: var(--space-m) var(--space-l);
+  justify-items: start;
+  padding-block: var(--space-xl);
+
+  @media (width >= 48rem) {
+    grid-template-columns: var(--margin-column) minmax(0, 1fr);
+
+    > * {
+      grid-column: 2;
+    }
+  }
+}
+
+h1,
+p,
+ul {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--size-title);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-heading);
+  text-wrap: balance;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration-thickness: var(--underline);
+  text-underline-offset: var(--underline-offset);
+
+  &:hover {
+    text-decoration-thickness: var(--underline-strong);
+  }
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Skip link: off screen until it has keyboard focus */
+a[href='#main'] {
+  position: absolute;
+  inset-block-start: var(--space-s);
+  padding: var(--space-xs) var(--space-s);
+  background: var(--color-background);
+  font-family: var(--font-label);
+
+  &:not(:focus) {
+    clip-path: inset(50%);
+  }
+}

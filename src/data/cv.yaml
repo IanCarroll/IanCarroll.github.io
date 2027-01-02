@@ -1,0 +1,64 @@
+# All CV entries, in any order. Every entry needs a unique id and a section.
+#
+# - Text is one string for both languages, or { en: "...", ga: "..." }.
+# - Dates go in quotes: "2024", "2024-05", or "2024-05-17".
+# - Leave out "end" for something ongoing.
+# - The fields for each section are listed in src/content.config.ts.
+#
+# Everything below is a placeholder.
+
+- id: link-email
+  section: links
+  title: { en: "Email (TODO)", ga: "Ríomhphost (TODO)" } # GA-REVIEW
+  url: "mailto:todo@example.com"
+
+- id: link-linkedin
+  section: links
+  title: "LinkedIn (TODO)"
+  url: "https://example.com/linkedin"
+
+- id: link-orcid
+  section: links
+  title: "ORCID (TODO)"
+  url: "https://example.com/orcid"
+
+- id: education-placeholder
+  section: education
+  title: "TODO: Degree"
+  institution: "TODO: Institution"
+  location: "TODO: Place"
+  start: "2001"
+  end: "2002"
+
+- id: experience-placeholder
+  section: experience
+  title: "TODO: Job title"
+  organization: "TODO: Organization"
+  location: "TODO: Place"
+  start: "2001"
+  details:
+    - "TODO: Responsibility or achievement"
+
+- id: publication-placeholder
+  section: publications
+  title: "TODO: Publication title"
+  authors: "TODO: Authors"
+  year: "2001"
+  type: article
+  venue: "TODO: Journal"
+  url: "https://example.com/publication"
+
+- id: talk-placeholder
+  section: talks
+  title: "TODO: Talk title"
+  event: "TODO: Event"
+  location: "TODO: Place"
+  date: "2001-01"
+
+- id: project-placeholder
+  section: projects
+  title: "TODO: Project name"
+  role: "TODO: Role"
+  start: "2001"
+  end: "2002"
+  summary: "TODO: One-sentence summary"

@@ -1,0 +1,18 @@
+---
+import { getEntry, render } from 'astro:content';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { toLang } from '../i18n/helpers';
+import { ui } from '../i18n/ui';
+import Base from './Base.astro';
+
+const lang = toLang(Astro.currentLocale);
+const intro = await getEntry('home', lang);
+if (!intro) throw new Error(`Missing src/content/home/${lang}.md`);
+const { Content } = await render(intro);
+---
+
+<Base description={intro.data.description} path="">
+  <h1>{intro.data.heading}</h1>
+  <Content />
+  <a class="cv-link" href={getRelativeLocaleUrl(lang, 'cv')}>{ui[lang].readCv}</a>
+</Base>
