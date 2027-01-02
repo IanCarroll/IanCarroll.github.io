@@ -14,6 +14,21 @@ A static site built with Astro and hosted on GitHub Pages.
 - When a change is ready: leave it uncommitted, tell me what changed and which pages to look at, and wait.
 - A push to `main` publishes the live site.
 
+### Branches
+
+- Work on `dev`. Pushing it backs up the work and does not change the live site, but the repository is public, so pushed work can be read.
+- To publish: push `dev`, switch to `main`, `git merge --ff-only dev`, push, then switch back to `dev`. Check that the deployment succeeded and the live pages load.
+
+## Current state (January 2027)
+
+The site is built and live. These are known and deliberate, so do not fix or remove them unless I ask:
+
+- `TODO` placeholders are published: the home page introduction and descriptions, the contact links in `cv.yaml`, and the sample blog posts.
+- Most Irish text is an unapproved draft marked `GA-REVIEW`, and is published that way.
+- The CV shows only Education. The other sections say "In progress".
+
+Update this section when any of it changes.
+
 ## Site structure
 
 There are three kinds of page: home, CV, and blog. Each has its own template. The CV is a standalone page built from structured data, not a blog post or a Markdown page. Ask before adding another kind.
@@ -44,16 +59,25 @@ The home page is short: an introduction, a clear link to the CV, and the latest 
 - No React, Vue, Tailwind, Sass, or CMS.
 - No client-side JavaScript unless I agree to a specific use.
 - Astro changes quickly. Check https://docs.astro.build before using an API from memory, especially content collections, i18n, and fonts.
+- Built with Astro 7 and TypeScript 6. `@astrojs/check` did not accept TypeScript 7 when this was set up.
+- `npm audit` reports warnings in `svgo`, which comes with Astro and only runs at build time. Never run `npm audit fix --force`: it downgrades Astro. Wait for an Astro update.
+- Astro 7 drops line breaks between inline elements, as JSX does. Keep the elements on one line, or add `{' '}`.
+- Markdown code highlighting is off, because it writes inline styles with fixed colours.
 
 ## Where things live
 
 Keep content, structure, and styling apart.
 
-- `src/data/cv.yaml`: all CV entries
+- `src/data/cv.yaml`: the published CV entries, and the contact links shown in the footer and on the printed CV
+- `src/data/cv-draft.yaml`: my full CV, on my computer only and ignored by Git. Never commit it, or copy from it into a tracked file unless I ask.
+- `src/content.config.ts`: the fields allowed in the CV, blog posts, and home page
 - `src/content/home/en.md` and `src/content/home/ga.md`: the home page introduction
 - `src/content/blog/en/` and `src/content/blog/ga/`: posts in Markdown
 - `src/i18n/ui.ts`: interface text (navigation, headings, labels)
-- `src/layouts/` and `src/components/`: HTML structure only
+- `src/i18n/helpers.ts`: language, translation, and date functions
+- `src/posts.ts`: sorts posts, leaves out drafts, and finds translations
+- `src/layouts/` and `src/components/`: HTML structure only. Each kind of page has one layout, which wraps `Base.astro`.
+- `src/pages/` and `src/pages/ga/`: thin files that only call a layout. The layout gets the language from `Astro.currentLocale`.
 - `src/styles/`: all CSS
 
 Never put reader-facing text in a component, or styling in a content file.
@@ -82,6 +106,9 @@ Never put reader-facing text in a component, or styling in a content file.
 - No stock-template look: no grids of identical cards, decorative gradients, icon clutter, or scroll effects.
 - Light and dark modes both follow the visitor's system setting.
 - Use Astro's built-in Fonts API, which self-hosts the files. At most two families. Any font must include á é í ó ú and Á É Í Ó Ú.
+- The chosen look is "Reading room": Literata for text and headings, Schibsted Grotesk for navigation, dates, and labels, and a sea blue accent.
+- On wide screens, dates and labels sit in a left margin column, and text sits in a column to its right. On phones, they go under the title.
+- My name is in the header, as "Ian Carroll" in both languages, so the home page `h1` is a description instead.
 - The CV page prints cleanly on US Letter: no navigation, no entries split across pages, and visible URLs for publications.
 
 ## Accessibility
@@ -92,6 +119,7 @@ Never put reader-facing text in a component, or styling in a content file.
 - Check contrast in both light and dark modes.
 - Pages work at 320px wide and at 200% zoom, with no sideways scrolling.
 - Respect `prefers-reduced-motion` if anything moves.
+- All images have ALT text
 
 ## Languages
 
@@ -139,10 +167,16 @@ draft: false
 - A field is either one string (the same in both languages) or `{ en: "...", ga: "..." }`.
 - Keep titles of publications, talks, and institutions in their original language unless I supply an official translation.
 - Never invent, infer, or embellish an entry, title, or degree. Use `TODO` where information is missing.
+- `Cv.astro` sets the order of the sections. Within a section, entries sort newest first, with ongoing ones at the top. `order` overrides that, and sets the order in sections without dates.
+- A section without entries is hidden, unless the `in-progress` entry in `cv.yaml` lists it. Entries replace the notice.
+- A new section needs changes in `content.config.ts`, `ui.ts` (both languages), and `Cv.astro`.
+- Publications follow APA order, and show the DOI or address in full so that it prints.
+- On the Irish page, text with no translation is marked `lang="en"`. Set `language: ga` on titles and points that are in Irish.
 
 ## Hosting
 
 - Deploy with Astro's official GitHub Action in `.github/workflows/deploy.yml`. Do not use Jekyll.
+- The workflow runs `check`, then `build`. If either fails, nothing is published and the current site stays up.
 - `site` in `astro.config.mjs` is `https://www.ianmichaelcarroll.com`. Never set `base`.
 - The custom domain is set in GitHub under Settings > Pages. With an Actions deployment, GitHub ignores a `CNAME` file.
 - `ianmcarroll.com` and `driancarroll.com` are forwarded to the main domain at the registrar. Nothing in this repository handles them.
@@ -153,4 +187,5 @@ draft: false
 2. Each changed page has been checked in both languages, in light and dark modes, at phone and desktop widths. If you cannot view it yourself, say so and tell me what to look at.
 3. The switcher works from each changed page in both directions.
 4. The built HTML in `dist/` has no leftover wrappers, classes, or attributes.
-5. Your reply lists any `GA-REVIEW` or `TODO` items.
+5. Changes to the CV or print styles have been checked as a PDF, using a CV long enough to fill several pages.
+6. Your reply lists any `GA-REVIEW` or `TODO` items.

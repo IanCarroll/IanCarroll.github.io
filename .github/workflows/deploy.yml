@@ -20,6 +20,7 @@ jobs:
         uses: withastro/action@v6
         with:
           node-version: 26
+          build-cmd: npm run check && npm run build
 
   deploy:
     needs: build
