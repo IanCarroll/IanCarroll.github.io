@@ -1,3 +1,4 @@
+import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
@@ -12,6 +13,9 @@ export default defineConfig({
     locales: ['en', 'ga'],
     defaultLocale: 'en',
   },
+  integrations: [
+    sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', ga: 'ga' } } }),
+  ],
   fonts: [
     {
       provider: fontProviders.google(),

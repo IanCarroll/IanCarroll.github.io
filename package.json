@@ -13,6 +13,7 @@
     "ga-review": "git grep -n --untracked GA-REVIEW -- src || exit 0"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.5.8"
   },
   "devDependencies": {

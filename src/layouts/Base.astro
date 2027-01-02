@@ -11,8 +11,11 @@ interface Props {
   /** Leave out on the home page, where the title is the site name. */
   title?: string;
   description: string;
-  /** The address after the language prefix, such as "cv". Empty for the home page. */
-  path: string;
+  /**
+   * The address after the language prefix, such as "cv". Empty for the home page.
+   * Leave out on the 404 page, which has no address of its own.
+   */
+  path?: string;
   /** False for a post that exists in one language only. */
   translated?: boolean;
 }
@@ -29,9 +32,9 @@ const t = ui[lang];
     <meta name="viewport" content="width=device-width" />
     <title>{title ? `${title} | ${t.siteName}` : t.siteName}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={getAbsoluteLocaleUrl(lang, path)} />
-    {translated && <link rel="alternate" hreflang="en" href={getAbsoluteLocaleUrl('en', path)} />}
-    {translated && <link rel="alternate" hreflang="ga" href={getAbsoluteLocaleUrl('ga', path)} />}
+    {path !== undefined && <link rel="canonical" href={getAbsoluteLocaleUrl(lang, path)} />}
+    {path !== undefined && translated && <link rel="alternate" hreflang="en" href={getAbsoluteLocaleUrl('en', path)} />}
+    {path !== undefined && translated && <link rel="alternate" hreflang="ga" href={getAbsoluteLocaleUrl('ga', path)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <Font cssVariable="--font-literata" />
     <Font cssVariable="--font-schibsted-grotesk" />

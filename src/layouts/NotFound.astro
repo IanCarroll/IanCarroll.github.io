@@ -1,0 +1,16 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { ui } from '../i18n/ui';
+import Base from './Base.astro';
+
+// GitHub Pages shows one 404 page for every address, so it holds both languages.
+const en = ui.en.notFound;
+const ga = ui.ga.notFound;
+---
+
+<Base title={en.heading} description={en.text}>
+  <h1>{en.heading}</h1>
+  <p>{en.text} <a href={getRelativeLocaleUrl('en')}>{en.homeLink}</a></p>
+  <h2 lang="ga">{ga.heading}</h2>
+  <p lang="ga">{ga.text} <a href={getRelativeLocaleUrl('ga')}>{ga.homeLink}</a></p>
+</Base>

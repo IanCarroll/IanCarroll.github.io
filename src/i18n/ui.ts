@@ -8,6 +8,11 @@ export const ui = {
     blog: 'Blog',
     readCv: 'Read my CV',
     latestPosts: 'Latest posts',
+    notFound: {
+      heading: 'Page not found',
+      text: 'There is no page at this address.',
+      homeLink: 'Go to the home page',
+    },
     blogDescription: 'Blog posts by Ian Carroll, in English and Irish.',
     // \u00a0 is a space that does not break across lines.
     inLanguage: { en: 'in\u00a0English', ga: 'in\u00a0Irish' },
@@ -50,6 +55,11 @@ export const ui = {
     blog: 'Blag', // GA-REVIEW
     readCv: 'Léigh mo CV', // GA-REVIEW
     latestPosts: 'Na postálacha is déanaí', // GA-REVIEW
+    notFound: {
+      heading: 'Níor aimsíodh an leathanach', // GA-REVIEW
+      text: 'Níl aon leathanach ag an seoladh seo.', // GA-REVIEW
+      homeLink: 'Téigh go dtí an leathanach baile', // GA-REVIEW
+    },
     blogDescription: 'Postálacha blag le Ian Carroll, i nGaeilge agus i mBéarla.', // GA-REVIEW
     inLanguage: { en: 'i\u00a0mBéarla', ga: 'i\u00a0nGaeilge' }, // GA-REVIEW
     cvHeading: 'Curriculum vitae', // GA-REVIEW

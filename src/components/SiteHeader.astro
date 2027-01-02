@@ -5,7 +5,7 @@ import { ui } from '../i18n/ui';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 
 interface Props {
-  path: string;
+  path?: string;
   translated: boolean;
 }
 
@@ -14,7 +14,7 @@ const lang = toLang(Astro.currentLocale);
 const t = ui[lang];
 /** "page" on the page itself, and "true" on pages inside it, such as a blog post. */
 const current = (page: string) =>
-  path === page ? 'page' : path.startsWith(`${page}/`) ? 'true' : undefined;
+  path === page ? 'page' : path?.startsWith(`${page}/`) ? 'true' : undefined;
 ---
 
 <header>
@@ -25,5 +25,5 @@ const current = (page: string) =>
       <li><a href={getRelativeLocaleUrl(lang, 'blog')} aria-current={current('blog')}>{t.blog}</a></li>
     </ul>
   </nav>
-  <LanguageSwitcher path={translated ? path : 'blog'} />
+  <LanguageSwitcher path={translated ? (path ?? '') : 'blog'} />
 </header>
