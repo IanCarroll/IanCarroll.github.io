@@ -1,0 +1,50 @@
+/* A section of entries, with a date or type in the margin beside each one */
+main > section {
+  display: grid;
+  gap: var(--space-m);
+  margin-block-start: var(--space-m);
+
+  @media (width >= 48rem) {
+    grid-column: 1 / -1;
+
+    > h2 {
+      margin-inline-start: calc(var(--margin-column) + var(--space-l));
+    }
+  }
+}
+
+.entries {
+  display: grid;
+  gap: var(--space-m);
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: grid;
+    gap: 0 var(--space-l);
+
+    @media (width >= 48rem), print {
+      grid-template-columns: var(--columns);
+      align-items: baseline;
+
+      > * {
+        grid-column: 2;
+      }
+
+      > .entry-label {
+        grid-area: 1 / 1 / span 2;
+      }
+    }
+  }
+}
+
+.entry-label {
+  color: var(--color-muted);
+  font-family: var(--font-label);
+  font-size: var(--size-small);
+
+  /* Break a long range between its dates, not inside one. */
+  time {
+    white-space: nowrap;
+  }
+}

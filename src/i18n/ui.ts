@@ -7,6 +7,36 @@ export const ui = {
     cv: 'CV',
     blog: 'Blog',
     readCv: 'Read my CV',
+    cvHeading: 'Curriculum vitae',
+    cvDescription: 'The education, experience, publications, talks, and projects of Ian Carroll.',
+    present: 'present',
+    sections: {
+      education: 'Education',
+      experience: 'Experience',
+      publications: 'Publications',
+      talks: 'Talks',
+      projects: 'Projects',
+    },
+    publicationTypes: {
+      article: 'Article',
+      book: 'Book',
+      chapter: 'Chapter',
+      proceedings: 'Proceedings',
+      report: 'Report',
+      thesis: 'Thesis',
+    },
+    publicationStatus: {
+      accepted: 'accepted',
+      'in-press': 'in press',
+    },
+    talkTypes: {
+      keynote: 'Keynote',
+      invited: 'Invited talk',
+      paper: 'Paper',
+      poster: 'Poster',
+      panel: 'Panel',
+      workshop: 'Workshop',
+    },
   },
   ga: {
     languageName: 'Gaeilge',
@@ -15,5 +45,35 @@ export const ui = {
     cv: 'CV', // GA-REVIEW
     blog: 'Blag', // GA-REVIEW
     readCv: 'Léigh mo CV', // GA-REVIEW
+    cvHeading: 'Curriculum vitae', // GA-REVIEW
+    cvDescription: 'Oideachas, taithí, foilseacháin, cainteanna agus tionscadail Ian Carroll.', // GA-REVIEW
+    present: 'i láthair', // GA-REVIEW
+    sections: {
+      education: 'Oideachas', // GA-REVIEW
+      experience: 'Taithí', // GA-REVIEW
+      publications: 'Foilseacháin', // GA-REVIEW
+      talks: 'Cainteanna', // GA-REVIEW
+      projects: 'Tionscadail', // GA-REVIEW
+    },
+    publicationTypes: {
+      article: 'Alt', // GA-REVIEW
+      book: 'Leabhar', // GA-REVIEW
+      chapter: 'Caibidil', // GA-REVIEW
+      proceedings: 'Imeachtaí', // GA-REVIEW
+      report: 'Tuarascáil', // GA-REVIEW
+      thesis: 'Tráchtas', // GA-REVIEW
+    },
+    publicationStatus: {
+      accepted: 'glactha', // GA-REVIEW
+      'in-press': 'i gcló', // GA-REVIEW
+    },
+    talkTypes: {
+      keynote: 'Príomhchaint', // GA-REVIEW
+      invited: 'Caint ar cuireadh', // GA-REVIEW
+      paper: 'Páipéar', // GA-REVIEW
+      poster: 'Póstaer', // GA-REVIEW
+      panel: 'Painéal', // GA-REVIEW
+      workshop: 'Ceardlann', // GA-REVIEW
+    },
   },
 } as const;

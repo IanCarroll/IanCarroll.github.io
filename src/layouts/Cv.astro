@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import CvEntry from '../components/CvEntry.astro';
+import CvPublication from '../components/CvPublication.astro';
+import { toLang } from '../i18n/helpers';
+import { ui } from '../i18n/ui';
+import Base from './Base.astro';
+
+const t = ui[toLang(Astro.currentLocale)];
+const entries = (await getCollection('cv')).map(({ data }) => data);
+
+/** The latest date in an entry, then its start. Ongoing entries come first. */
+const sortKey = (entry: (typeof entries)[number]) => {
+  switch (entry.section) {
+    case 'publications':
+      return entry.year;
+    case 'talks':
+      return entry.date;
+    case 'links':
+      return '';
+    default:
+      return `${entry.end ?? 'present'} ${entry.start ?? ''}`;
+  }
+};
+
+const sections = (['education', 'experience', 'publications', 'talks', 'projects'] as const)
+  .map((name) => ({
+    heading: t.sections[name],
+    entries: entries
+      .filter(({ section }) => section === name)
+      .sort((a, b) => sortKey(b).localeCompare(sortKey(a), 'en') || a.id.localeCompare(b.id, 'en')),
+  }))
+  .filter(({ entries }) => entries.length > 0);
+---
+
+<Base title={t.cv} description={t.cvDescription} path="cv">
+  <h1>{t.cvHeading}</h1>
+  {sections.map(({ heading, entries }) => (
+    <section>
+      <h2>{heading}</h2>
+      <ul class="entries">
+        {entries.map((entry) => {
+          if (entry.section === 'links') return;
+          return entry.section === 'publications' ? <CvPublication entry={entry} /> : <CvEntry entry={entry} />;
+        })}
+      </ul>
+    </section>
+  ))}
+</Base>

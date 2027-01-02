@@ -1,0 +1,77 @@
+/* Custom properties do not work reliably in @page */
+@page {
+  size: letter;
+  margin: 0.75in;
+}
+
+@media print {
+  body {
+    position: relative;
+    inline-size: auto;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-line: none;
+  }
+
+  /* Keep the name. Leave out links that only help on screen. */
+  a[href='#main'],
+  nav,
+  header > a[hreflang],
+  .cv-link {
+    display: none;
+  }
+
+  body > header {
+    padding-block: 0 var(--space-l);
+  }
+
+  /* Contact details go at the top of the first page, opposite the name. */
+  body > footer {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    padding: 0;
+    border: 0;
+    text-align: end;
+
+    ul {
+      display: block;
+    }
+  }
+
+  /* Plain blocks split across pages more reliably than grids. */
+  main,
+  main > section,
+  .entries {
+    display: block;
+  }
+
+  main > * + * {
+    margin-block-start: var(--space-m);
+  }
+
+  main > section > h2 {
+    margin-block: var(--space-l) var(--space-s);
+    margin-inline-start: calc(var(--margin-column) + var(--space-l));
+  }
+
+  .entries > li {
+    margin-block-end: var(--space-m);
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  /* Show addresses that are otherwise hidden behind link text. */
+  h3 > a::after,
+  footer a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-weight: var(--weight-normal);
+  }
+}

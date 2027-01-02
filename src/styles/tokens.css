@@ -11,12 +11,14 @@
   /* Fonts. The files are set up in astro.config.mjs. */
   --font-text: var(--font-literata);
   --font-label: var(--font-schibsted-grotesk);
+  --weight-normal: 400;
   --weight-strong: 600;
 
   /* Type sizes */
   --size-small: 0.9375rem;
   --size-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   --size-large: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
+  --size-section: clamp(1.375rem, 1.25rem + 0.6vw, 1.625rem);
   --size-title: clamp(1.875rem, 1.4rem + 2.1vw, 2.875rem);
 
   --leading-body: 1.65;
@@ -33,6 +35,7 @@
   /* Layout: a margin for names and dates, then a column of text */
   --margin-column: 10rem;
   --measure: 38rem;
+  --columns: var(--margin-column) minmax(0, 1fr);
   --page-width: calc(var(--margin-column) + var(--space-l) + var(--measure));
 
   /* Lines */
@@ -43,4 +46,27 @@
   --underline-offset: 0.2em;
   --focus-ring: 3px solid var(--color-accent);
   --focus-offset: 3px;
+}
+
+/* Paper: light colours and print sizes, whatever the visitor's settings */
+@media print {
+  :root {
+    color-scheme: light;
+
+    --color-background: white;
+    --size-small: 8.5pt;
+    --size-body: 10pt;
+    --size-large: 14pt;
+    --size-section: 13pt;
+    --size-title: 18pt;
+    --leading-body: 1.4;
+
+    --space-xs: 2pt;
+    --space-s: 6pt;
+    --space-m: 10pt;
+    --space-l: 18pt;
+    --space-xl: 12pt;
+
+    --margin-column: 1.35in;
+  }
 }

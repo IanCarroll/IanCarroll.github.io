@@ -17,7 +17,7 @@ body {
   inline-size: min(100% - 2 * var(--space-m), var(--page-width));
   margin: 0 auto;
   font-size: var(--size-body);
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 main {
@@ -27,7 +27,7 @@ main {
   padding-block: var(--space-xl);
 
   @media (width >= 48rem) {
-    grid-template-columns: var(--margin-column) minmax(0, 1fr);
+    grid-template-columns: var(--columns);
 
     > * {
       grid-column: 2;
@@ -36,17 +36,36 @@ main {
 }
 
 h1,
+h2,
+h3,
 p,
 ul {
   margin: 0;
 }
 
+h1,
+h2,
+h3 {
+  font-weight: var(--weight-strong);
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  line-height: var(--leading-heading);
+}
+
 h1 {
   font-size: var(--size-title);
-  font-weight: var(--weight-strong);
   letter-spacing: var(--tracking-title);
-  line-height: var(--leading-heading);
-  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--size-section);
+}
+
+h3 {
+  font-size: inherit;
 }
 
 a {

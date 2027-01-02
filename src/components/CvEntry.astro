@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, langAttribute, localize, toLang, type Text } from '../i18n/helpers';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  entry: Exclude<CollectionEntry<'cv'>['data'], { section: 'publications' | 'links' }>;
+}
+
+const { entry } = Astro.props;
+const lang = toLang(Astro.currentLocale);
+const t = ui[lang];
+
+let start: string | undefined;
+let end: string | undefined;
+let context: (Text | undefined)[];
+let details: Text[] = [];
+let language: string | undefined;
+
+if (entry.section === 'talks') {
+  end = entry.date;
+  context = [entry.type && t.talkTypes[entry.type], entry.event, entry.location];
+  language = entry.language;
+} else {
+  ({ start, end, details = [] } = entry);
+  context =
+    entry.section === 'education' ? [entry.institution, entry.location]
+    : entry.section === 'experience' ? [entry.organization, entry.location]
+    : [entry.role, entry.organization];
+}
+
+const title = localize(entry.title, lang);
+const contextLine = context.filter((part) => part !== undefined).map((part) => localize(part, lang)).join(', ');
+---
+
+<li>
+  <h3 lang={langAttribute(entry.title, lang, language)}>{entry.url ? <a href={entry.url}>{title}</a> : title}</h3>
+  <p class="entry-label">{start && <Fragment><time datetime={start}>{formatDate(start, lang)}</time> – </Fragment>}{end ? <time datetime={end}>{formatDate(end, lang)}</time> : t.present}</p>
+  {entry.section === 'talks' && entry.authors && <p>{entry.authors}</p>}
+  {contextLine && <p>{contextLine}</p>}
+  {entry.summary && <p lang={langAttribute(entry.summary, lang)}>{localize(entry.summary, lang)}</p>}
+  {details.length > 0 && (
+    <ul>
+      {details.map((detail) => <li lang={langAttribute(detail, lang)}>{localize(detail, lang)}</li>)}
+    </ul>
+  )}
+</li>

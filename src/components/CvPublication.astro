@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { langAttribute, localize, toLang } from '../i18n/helpers';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  entry: Extract<CollectionEntry<'cv'>['data'], { section: 'publications' }>;
+}
+
+const { entry } = Astro.props;
+const { authors, year, type, status, venue, volume, issue, pages, doi } = entry;
+const lang = toLang(Astro.currentLocale);
+const t = ui[lang];
+
+const title = localize(entry.title, lang);
+/** Adds a full stop unless the text already ends a sentence. */
+const stop = (text: string) => (/[.?!]$/.test(text) ? '' : '.');
+
+// As in APA style, italics go to the work that stands alone: the journal or
+// collection for shorter pieces, or the title itself for a book.
+const standsAlone = type === 'book' || type === 'report' || type === 'thesis';
+const issuePart = issue ? `(${issue})` : '';
+const numbers = [volume ? '' : issuePart, pages].filter(Boolean).join(', ');
+const href = doi ? `https://doi.org/${doi}` : entry.url;
+---
+
+<li>
+  <p lang={langAttribute(entry.title, lang, entry.language)}>
+    {authors} ({year}). {standsAlone ? <cite>{title}</cite> : title}{stop(title)} {standsAlone ? venue : <cite>{venue}{volume && `, ${volume}`}</cite>}{volume && issuePart}{numbers && `, ${numbers}`}{stop(numbers || venue)} {href && <a href={href}>{href}</a>}
+  </p>
+  <p class="entry-label">{t.publicationTypes[type]}{status && `, ${t.publicationStatus[status]}`}</p>
+  {entry.summary && <p lang={langAttribute(entry.summary, lang)}>{localize(entry.summary, lang)}</p>}
+</li>

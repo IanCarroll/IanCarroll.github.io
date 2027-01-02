@@ -6,3 +6,5 @@
 @import './components/language-switcher.css' layer(components);
 @import './components/site-footer.css' layer(components);
 @import './components/cv-link.css' layer(components);
+@import './components/entries.css' layer(components);
+@import './print.css' layer(print);
