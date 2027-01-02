@@ -1,16 +1,25 @@
-/* A section of entries, with a date or type in the margin beside each one */
+/* Lists of CV entries and posts, with a date or type in the margin beside each one */
 main > section {
   display: grid;
   gap: var(--space-m);
   margin-block-start: var(--space-m);
 
   @media (width >= 48rem) {
-    grid-column: 1 / -1;
-
     > h2 {
       margin-inline-start: calc(var(--margin-column) + var(--space-l));
     }
   }
+}
+
+main > section,
+main > .entries {
+  @media (width >= 48rem) {
+    grid-column: 1 / -1;
+  }
+}
+
+main > .entries {
+  margin-block-start: var(--space-s);
 }
 
 .entries {
@@ -22,6 +31,10 @@ main > section {
   > li {
     display: grid;
     gap: 0 var(--space-l);
+
+    > h2 {
+      font-size: var(--size-large);
+    }
 
     @media (width >= 48rem), print {
       grid-template-columns: var(--columns);

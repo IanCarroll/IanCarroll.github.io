@@ -1,0 +1,15 @@
+---
+import PostList from '../components/PostList.astro';
+import { toLang } from '../i18n/helpers';
+import { ui } from '../i18n/ui';
+import { listPosts } from '../posts';
+import Base from './Base.astro';
+
+const lang = toLang(Astro.currentLocale);
+const t = ui[lang];
+---
+
+<Base title={t.blog} description={t.blogDescription} path="blog">
+  <h1>{t.blog}</h1>
+  <PostList posts={listPosts(lang)} heading="h2" />
+</Base>

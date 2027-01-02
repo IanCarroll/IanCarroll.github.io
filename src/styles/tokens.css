@@ -11,6 +11,7 @@
   /* Fonts. The files are set up in astro.config.mjs. */
   --font-text: var(--font-literata);
   --font-label: var(--font-schibsted-grotesk);
+  --font-code: ui-monospace, Consolas, monospace;
   --weight-normal: 400;
   --weight-strong: 600;
 

@@ -1,0 +1,30 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { formatDate, toDateString, toLang } from '../i18n/helpers';
+import { ui } from '../i18n/ui';
+import type { Post } from '../posts';
+
+interface Props {
+  posts: Post[];
+  /** The heading level for post titles, one below the heading above the list. */
+  heading: 'h2' | 'h3';
+}
+
+const { posts, heading: Heading } = Astro.props;
+const lang = toLang(Astro.currentLocale);
+---
+
+<ul class="entries">
+  {posts.map(({ entry, lang: postLang, slug }) => {
+    const { title, description, pubDate } = entry.data;
+    const date = toDateString(pubDate);
+    const other = postLang === lang ? undefined : postLang;
+    return (
+      <li>
+        <Heading lang={other}><a href={getRelativeLocaleUrl(postLang, `blog/${slug}`)} hreflang={other}>{title}</a></Heading>
+        <p class="entry-label"><time datetime={date}>{formatDate(date, lang)}</time>{other && ` (${ui[lang].inLanguage[other]})`}</p>
+        <p lang={other}>{description}</p>
+      </li>
+    );
+  })}
+</ul>

@@ -13,9 +13,11 @@ interface Props {
   description: string;
   /** The address after the language prefix, such as "cv". Empty for the home page. */
   path: string;
+  /** False for a post that exists in one language only. */
+  translated?: boolean;
 }
 
-const { title, description, path } = Astro.props;
+const { title, description, path, translated = true } = Astro.props;
 const lang = toLang(Astro.currentLocale);
 const t = ui[lang];
 ---
@@ -28,15 +30,15 @@ const t = ui[lang];
     <title>{title ? `${title} | ${t.siteName}` : t.siteName}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={getAbsoluteLocaleUrl(lang, path)} />
-    <link rel="alternate" hreflang="en" href={getAbsoluteLocaleUrl('en', path)} />
-    <link rel="alternate" hreflang="ga" href={getAbsoluteLocaleUrl('ga', path)} />
+    {translated && <link rel="alternate" hreflang="en" href={getAbsoluteLocaleUrl('en', path)} />}
+    {translated && <link rel="alternate" hreflang="ga" href={getAbsoluteLocaleUrl('ga', path)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <Font cssVariable="--font-literata" />
     <Font cssVariable="--font-schibsted-grotesk" />
   </head>
   <body>
     <a href="#main">{t.skipToContent}</a>
-    <SiteHeader path={path} />
+    <SiteHeader path={path} translated={translated} />
     <main id="main">
       <slot />
     </main>

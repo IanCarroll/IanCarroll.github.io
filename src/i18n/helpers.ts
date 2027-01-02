@@ -20,6 +20,9 @@ export const localize = (text: Text, lang: Lang): string =>
 export const langAttribute = (text: Text, lang: Lang, language = 'en'): string | undefined =>
   typeof text === 'string' && language !== lang ? language : undefined;
 
+/** Writes a post's date as "2024-05-17". */
+export const toDateString = (date: Date): string => date.toISOString().slice(0, 10);
+
 const dateLocales = { en: 'en-US', ga: 'ga-IE' };
 
 /** Formats "2024", "2024-05", or "2024-05-17", showing only the parts given. */

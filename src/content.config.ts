@@ -90,4 +90,14 @@ const home = defineCollection({
   }),
 });
 
-export const collections = { cv, home };
+const blog = defineCollection({
+  loader: glob({ pattern: '{en,ga}/*.md', base: 'src/content/blog' }),
+  schema: z.strictObject({
+    title: z.string(),
+    description: z.string(),
+    pubDate: z.coerce.date(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, cv, home };

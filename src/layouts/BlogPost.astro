@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import { formatDate, toDateString } from '../i18n/helpers';
+import type { Post } from '../posts';
+import Base from './Base.astro';
+
+interface Props {
+  post: Post;
+  translated: boolean;
+}
+
+const { post, translated } = Astro.props;
+const { title, description, pubDate } = post.entry.data;
+const { Content } = await render(post.entry);
+const date = toDateString(pubDate);
+---
+
+<Base title={title} description={description} path={`blog/${post.slug}`} translated={translated}>
+  <article>
+    <h1>{title}</h1>
+    <p class="entry-label"><time datetime={date}>{formatDate(date, post.lang)}</time></p>
+    <Content />
+  </article>
+</Base>

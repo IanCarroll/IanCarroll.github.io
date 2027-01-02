@@ -1,0 +1,60 @@
+/* A blog post, with its date in the margin beside the title */
+main > article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-m) var(--space-l);
+
+  @media (width >= 48rem) {
+    grid-column: 1 / -1;
+    grid-template-columns: var(--columns);
+    align-items: baseline;
+
+    > * {
+      grid-column: 2;
+    }
+
+    > .entry-label {
+      grid-area: 1 / 1;
+    }
+  }
+
+  > h2 {
+    margin-block-start: var(--space-s);
+  }
+
+  blockquote {
+    margin: 0;
+    padding-inline-start: var(--space-m);
+    border-inline-start: var(--border);
+    color: var(--color-muted);
+  }
+
+  img {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: var(--space-xs) var(--space-s) var(--space-xs) 0;
+    border-block-end: var(--border);
+    text-align: start;
+  }
+
+  code {
+    font-family: var(--font-code);
+    font-size: var(--size-small);
+  }
+
+  pre {
+    margin: 0;
+    padding: var(--space-s);
+    border: var(--border);
+    border-radius: var(--radius);
+    white-space: pre-wrap;
+  }
+}

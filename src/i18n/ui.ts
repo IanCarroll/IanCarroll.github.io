@@ -7,6 +7,10 @@ export const ui = {
     cv: 'CV',
     blog: 'Blog',
     readCv: 'Read my CV',
+    latestPosts: 'Latest posts',
+    blogDescription: 'Blog posts by Ian Carroll, in English and Irish.',
+    // \u00a0 is a space that does not break across lines.
+    inLanguage: { en: 'in\u00a0English', ga: 'in\u00a0Irish' },
     cvHeading: 'Curriculum vitae',
     cvDescription: 'The education, experience, publications, talks, and projects of Ian Carroll.',
     present: 'present',
@@ -45,6 +49,9 @@ export const ui = {
     cv: 'CV', // GA-REVIEW
     blog: 'Blag', // GA-REVIEW
     readCv: 'Léigh mo CV', // GA-REVIEW
+    latestPosts: 'Na postálacha is déanaí', // GA-REVIEW
+    blogDescription: 'Postálacha blag le Ian Carroll, i nGaeilge agus i mBéarla.', // GA-REVIEW
+    inLanguage: { en: 'i\u00a0mBéarla', ga: 'i\u00a0nGaeilge' }, // GA-REVIEW
     cvHeading: 'Curriculum vitae', // GA-REVIEW
     cvDescription: 'Oideachas, taithí, foilseacháin, cainteanna agus tionscadail Ian Carroll.', // GA-REVIEW
     present: 'i láthair', // GA-REVIEW

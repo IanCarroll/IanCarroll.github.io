@@ -1,18 +1,27 @@
 ---
 import { getEntry, render } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import PostList from '../components/PostList.astro';
 import { toLang } from '../i18n/helpers';
 import { ui } from '../i18n/ui';
+import { listPosts } from '../posts';
 import Base from './Base.astro';
 
 const lang = toLang(Astro.currentLocale);
 const intro = await getEntry('home', lang);
 if (!intro) throw new Error(`Missing src/content/home/${lang}.md`);
 const { Content } = await render(intro);
+const latest = listPosts(lang).slice(0, 3);
 ---
 
 <Base description={intro.data.description} path="">
   <h1>{intro.data.heading}</h1>
   <Content />
   <a class="cv-link" href={getRelativeLocaleUrl(lang, 'cv')}>{ui[lang].readCv}</a>
+  {latest.length > 0 && (
+    <section>
+      <h2>{ui[lang].latestPosts}</h2>
+      <PostList posts={latest} heading="h3" />
+    </section>
+  )}
 </Base>

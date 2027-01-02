@@ -6,6 +6,8 @@ export default defineConfig({
   build: { inlineStylesheets: 'never' },
   // Duplicate page addresses or CV entry ids stop the build.
   prerenderConflictBehavior: 'error',
+  // The highlighter writes inline styles with its own fixed colours.
+  markdown: { syntaxHighlight: false },
   i18n: {
     locales: ['en', 'ga'],
     defaultLocale: 'en',
