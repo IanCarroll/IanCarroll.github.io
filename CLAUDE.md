@@ -23,7 +23,7 @@ A static site built with Astro and hosted on GitHub Pages.
 
 The site is built and live. These are known and deliberate, so do not fix or remove them unless I ask:
 
-- `TODO` placeholders are published: the home page introduction and descriptions, the contact links in `cv.yaml`, and the sample blog posts.
+- `TODO` placeholders are published: the home page introduction and descriptions, and the sample blog posts.
 - Most Irish text is an unapproved draft marked `GA-REVIEW`, and is published that way.
 - The CV shows only Education. The other sections say "In progress".
 

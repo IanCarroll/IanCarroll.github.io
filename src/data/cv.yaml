@@ -8,22 +8,22 @@
 # - Mark text that is not in English with its language, such as language: ga.
 # - The fields for each section are listed in src/content.config.ts.
 
-# Contact links. These are still placeholders.
+# Contact links, shown in the footer and on the printed CV.
 
 - id: link-email
   section: links
-  title: "todo@example.com"
-  url: "mailto:todo@example.com"
+  title: "contact@ianmichaelcarroll.com"
+  url: "mailto:contact@ianmichaelcarroll.com"
 
 - id: link-linkedin
   section: links
-  title: "LinkedIn (TODO)"
-  url: "https://example.com/linkedin"
+  title: "LinkedIn"
+  url: "https://www.linkedin.com/in/ian-michael-carroll"
 
 - id: link-orcid
   section: links
-  title: "ORCID (TODO)"
-  url: "https://example.com/orcid"
+  title: "ORCID"
+  url: "https://orcid.org/0000-0001-5991-7671"
 
 # Education
 
